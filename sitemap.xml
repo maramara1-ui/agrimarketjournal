@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://agrimarketjournal.co.kr/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-1.jpg</image:loc>
+      <image:title>가을배추 119만7,000t 풍작…도매가 40% 하락 ‘풍작의 역설’</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-2.jpg</image:loc>
+      <image:title>농협, 김장김치 34만 포기·75억 투입…‘소비로 농가 돕는다’</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-3.jpg</image:loc>
+      <image:title>엘니뇨·잦은 비에 시금치 38%↑…감귤은 수부증</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-4.jpg</image:loc>
+      <image:title>농수산식품 수출 11억9,000만 달러…11월 기준 역대 최대</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-5.jpg</image:loc>
+      <image:title>한우 등심 15%↑·삼겹살 6.5%↑…연말 육류값 고공행진</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-6.jpg</image:loc>
+      <image:title>오이 62.8%·애호박 18%…연말 장바구니 채소값 반등</image:title>
+    </image:image>
+  </url>
+</urlset>
