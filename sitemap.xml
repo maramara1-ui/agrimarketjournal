@@ -3,9 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://agrimarketjournal.co.kr/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-9.jpg</image:loc>
+      <image:title>우박 맞은 제주 감귤·월동무…복구비·가공수매로 수급 안정</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://agrimarketjournal.co.kr/images/agri-8.jpg</image:loc>
       <image:title>고수온에 오징어·대구 어획량 뚝…수산물 값 들썩</image:title>
