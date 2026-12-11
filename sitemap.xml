@@ -3,9 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://agrimarketjournal.co.kr/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-8.jpg</image:loc>
+      <image:title>고수온에 오징어·대구 어획량 뚝…수산물 값 들썩</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://agrimarketjournal.co.kr/images/agri-7.jpg</image:loc>
       <image:title>우리 쌀 소비의 한 줄기…가공식품 기업의 성실경영, 국세청 표창</image:title>
