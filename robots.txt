@@ -8,3 +8,5 @@ User-agent: Daumoa
 Allow: /
 
 Sitemap: https://agrimarketjournal.co.kr/sitemap.xml
+
+#DaumWebMasterTool:7ced847a3fa71e01dd9fe4787d624ef7b8be4634cc4122feb24af5ebcde01d77
