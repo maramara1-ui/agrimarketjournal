@@ -300,6 +300,83 @@
   .ft .copyright { margin-top: 10px; }
 
 </style>
+<script>
+/* ── 발행 호수 자동 표기 (창간일 2026-12-10 = 제1호, Asia/Seoul 기준 매일 +1) ──
+   data-issue            → 제N호
+   data-issue="vol"      → VOL.N
+   data-issue="pair"     → 제N호 · VOL.N
+   data-issue-date="YYYY-MM-DD" → 그 발행일 기준 호수 (없으면 오늘)
+   data-today            → 오늘 날짜 (2026년 12월 12일 토요일)
+   data-today="short"    → 오늘 날짜 (2026년 12월 12일)
+   ─────────────────────────────────────────────────────────────────── */
+(function () {
+  var FIRST = Date.UTC(2026, 11, 10), DAY = 86400000;
+  function kstDay(d) {
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function parseDay(s) {
+    var m;
+    if (!s) return null;
+    if ((m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    if ((m = /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/.exec(s))) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return null;
+  }
+  function issueNo(dateStr) {
+    var base = parseDay(dateStr);
+    if (base === null) base = kstDay(new Date());
+    var n = Math.round((base - FIRST) / DAY) + 1;
+    return n < 1 ? 1 : n;
+  }
+  function issueText(mode, dateStr) {
+    var n = issueNo(dateStr);
+    if (mode === "vol") return "VOL." + n;
+    if (mode === "pair") return "제" + n + "호 · VOL." + n;
+    return "제" + n + "호";
+  }
+  function todayText(mode) {
+    var k = new Date(Date.now() + 9 * 3600000);
+    var w = ["일", "월", "화", "수", "목", "금", "토"][k.getUTCDay()];
+    var s = k.getUTCFullYear() + "년 " + (k.getUTCMonth() + 1) + "월 " + k.getUTCDate() + "일";
+    return mode === "short" ? s : s + " " + w + "요일";
+  }
+  function fill(root) {
+    var r = root || document, list, i, el, t, p, w, hit, box, m, ctx;
+    list = r.querySelectorAll("[data-issue]");
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      el.textContent = issueText(el.getAttribute("data-issue") || "", el.getAttribute("data-issue-date"));
+    }
+    list = r.querySelectorAll("[data-today]");
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      el.textContent = todayText(el.getAttribute("data-today"));
+    }
+    /* 예전 표기('창간호')가 남아 있으면 기사 발행일(또는 오늘) 기준 호수로 바꾼다 */
+    if (!document.body) return;
+    w = document.createTreeWalker(r === document ? document.body : r, NodeFilter.SHOW_TEXT, null);
+    hit = [];
+    while ((t = w.nextNode())) {
+      p = t.parentNode;
+      if (!p || /^(SCRIPT|STYLE|TITLE)$/.test(p.nodeName)) continue;
+      if (/^\s*창간호(\s*[·⋅]\s*VOL\.?\s*\d+)?\s*$/.test(t.nodeValue)) hit.push(t);
+    }
+    for (i = 0; i < hit.length; i++) {
+      t = hit[i];
+      ctx = null;
+      box = t.parentNode.closest ? t.parentNode.closest(".lead-by, .meta, .byline, .mv-meta, .m-meta, .modal-byline") : null;
+      if (box && (m = /(\d{4}-\d{2}-\d{2})/.exec(box.textContent))) ctx = m[1];
+      t.nodeValue = issueText("", ctx);
+    }
+  }
+  window.issueNo = issueNo;
+  window.issueText = issueText;
+  window.issueLabel = function (dateStr) { return issueText("", dateStr); };
+  window.renderIssueMarks = fill;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fill(); });
+  else fill();
+})();
+</script>
 </head>
 <body class="">
 
@@ -312,7 +389,7 @@
     <div class="c"><span class="n2">삼겹살</span><span class="v2"><em class="up">+6.5%</em></span></div>
     <div class="c"><span class="n2">오이</span><span class="v2"><em class="up">+62.8%</em></span></div>
     <div class="c"><span class="n2">애호박</span><span class="v2"><em class="up">+18%</em></span></div>
-    <span class="d">2026년 12월 11일 금요일 · 창간호</span>
+    <span class="d"><span data-today>2026년 12월 11일 금요일</span> · <span data-issue>제2호</span></span>
   </div>
 </div>
 
@@ -326,7 +403,7 @@
       </div>
     </div>
     <div class="r">
-      <b>창간호 · VOL.1</b><br>
+      <b data-issue="pair">제2호 · VOL.2</b><br>
       농축수산·로컬유통·커머스 전문지<br>
       이재관 기자 · 편집국
     </div>
@@ -355,7 +432,7 @@
       </div>
 
       <div class="colC">
-        <a class="art lead-art" href="#agri-8" data-open="agri-8"><div class="ph"><img src="images/agri-8.jpg" alt="고수온에 오징어·대구 어획량 뚝…수산물 값 들썩"></div><span class="kk">1면 톱 · 수산·축산</span><h2>고수온에 오징어·대구 어획량 뚝…수산물 값 들썩</h2><p class="lead-deck">연근해 수온 상승으로 오징어와 대구 어획량이 줄면서 수산물 가격이 오르고 있다. 겨울 채소값도 산지 침수와 우박 피해로 품목별로 갈리고 있다.</p><div class="lead-by"><b>이재관 기자</b><span>입력 2026-12-11 08:55</span><span>창간호</span></div></a>
+        <a class="art lead-art" href="#agri-8" data-open="agri-8"><div class="ph"><img src="images/agri-8.jpg" alt="고수온에 오징어·대구 어획량 뚝…수산물 값 들썩"></div><span class="kk">1면 톱 · 수산·축산</span><h2>고수온에 오징어·대구 어획량 뚝…수산물 값 들썩</h2><p class="lead-deck">연근해 수온 상승으로 오징어와 대구 어획량이 줄면서 수산물 가격이 오르고 있다. 겨울 채소값도 산지 침수와 우박 피해로 품목별로 갈리고 있다.</p><div class="lead-by"><b>이재관 기자</b><span>입력 2026-12-11 08:55</span><span data-issue data-issue-date="2026-12-11">제2호</span></div></a>
 <a class="art it it--sm" href="#agri-4" data-open="agri-4"><img src="images/agri-4.jpg" alt="농수산식품 수출 11억9,000만 달러…11월 기준 역대 최대"><div><span class="kk">수출</span><h4>농수산식품 수출 11억9,000만 달러…11월 기준 역대 최대</h4><p>11월 농수산식품 수출이 11억9,000만 달러로 전년 대비 15.2% 늘며 역대 11월 최대 실적을 세웠다. 가공식품과 신선농산물이 함께 성장했다.</p><span class="by">이재관 기자 · 12.10 08:35</span></div></a>
       </div>
 
@@ -368,7 +445,7 @@
     </div>
 
     <div class="su">
-      <h2>수급 전망 <span>12월 11일 기준 · 창간호 지면</span></h2>
+      <h2>수급 전망 <span>12월 11일 기준 · <span data-issue>제2호</span> 지면</span></h2>
       <div class="sugrid">
         <div class="s"><span class="n">가을배추 생산</span><span class="v">119.7만t</span>
           <span class="dd dn">도매 -40%</span></div>
@@ -416,7 +493,7 @@
   <div class="wrap">
 
     <div class="f-links">
-      <button onclick="showInfo('매체 소개','농수산유통저널은(는) 농축수산·로컬유통·커머스 분야의 현장과 정책, 시장의 변화를 사실 확인을 바탕으로 전하는 인터넷 전문신문입니다. 창간호는 2026년 12월 11일 금요일 발행되었고, 편집국은 이재관 기자와 외부 필진으로 운영됩니다.')">매체 소개</button>
+      <button onclick="showInfo('매체 소개','농수산유통저널은(는) 농축수산·로컬유통·커머스 분야의 현장과 정책, 시장의 변화를 사실 확인을 바탕으로 전하는 인터넷 전문신문입니다. 2026년 12월 10일 창간했고, 편집국은 이재관 기자와 외부 필진으로 운영됩니다.')">매체 소개</button>
       <button onclick="showInfo('기사제보·고충처리','기사 제보와 정정보도·반론 요청은 제보 창구 또는 이메일로 접수합니다. 접수된 고충은 접수일로부터 3일 이내에 처리 결과를 안내하며, 사실과 다른 보도가 확인되면 정정·반론 보도를 기사와 같은 지면에 게재합니다.')">기사제보·고충처리</button>
       <button onclick="showInfo('고충처리인','이 매체의 고충처리인은 발행인 겸 편집인 이영주입니다. 고충처리인은 보도로 인한 권익 침해와 명예훼손, 정정보도 요청을 접수·조사하고 처리 결과를 요청인에게 통지합니다. 연락처는 이메일 press@agrimarketjournal.co.kr 이며, 우편은 발행소로 보내 주시면 됩니다. 접수 시 기사 제목·보도 일시·문제가 된 부분과 요청 내용을 적어 주시면 처리가 빠릅니다.')">고충처리인 이영주</button>
       <button onclick="showInfo('편집윤리강령','농수산유통저널은(는) 사실 확인과 출처 명시, 정정보도와 반론권 보장, 광고와 기사의 명확한 구분을 편집의 기본 원칙으로 삼습니다. 인용 보도 시 원 출처를 밝히고, 취재원 보호와 이해관계 회피를 지킵니다. 이해관계가 있는 기사의 작성·편집은 배제하며, 외부 필진의 기고 역시 같은 기준으로 검증합니다. 생성형 AI는 취재 보조와 교정에만 쓰고, 사실 확인과 기사 작성의 책임은 편집국이 집니다.')">편집윤리강령</button>
@@ -486,12 +563,12 @@ function bodyHTML(body) {
 function openArticle(id) {
   const a = DATA.articles.find(x => x.id === id);
   if (!a) return;
-  document.getElementById("mv-kicker").textContent = a.cat + " · 창간호";
+  document.getElementById("mv-kicker").textContent = a.cat + " · " + issueLabel(a.date);
   document.getElementById("mv-title").textContent = a.title;
   document.getElementById("mv-dek").textContent = a.summary || "";
   document.getElementById("mv-meta").innerHTML =
     '<span class="by" style="white-space:nowrap">' + esc(a.author) + '</span><span class="dot">·</span>' +
-    '<span>입력 ' + esc(a.date.replace(/-/g, '.')) + '</span><span class="dot">·</span><span>창간호</span>';
+    '<span>입력 ' + esc(a.date.replace(/-/g, '.')) + '</span><span class="dot">·</span><span>' + issueLabel(a.date) + '</span>';
   document.getElementById("mv-sign").style.display = "flex";
   document.getElementById("mv-sign-who").textContent = a.author;
   document.getElementById("mv-fig").style.display = "";
