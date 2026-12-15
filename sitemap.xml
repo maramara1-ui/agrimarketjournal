@@ -48,6 +48,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://agrimarketjournal.co.kr/articles/agri-15.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-15.jpg</image:loc>
+      <image:title>배추 도매값 지난해의 절반…비료값 36% 올라 내년 작황 ‘부메랑’ 우려</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://agrimarketjournal.co.kr/articles/agri-14.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
