@@ -48,6 +48,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://agrimarketjournal.co.kr/articles/agri-24.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-24.jpg</image:loc>
+      <image:title>정부, 겨울배추 추가 수매비축…마늘은 TRQ 2천 톤 우선 도입</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://agrimarketjournal.co.kr/articles/agri-23.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
