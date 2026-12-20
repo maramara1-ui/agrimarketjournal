@@ -48,6 +48,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://agrimarketjournal.co.kr/articles/agri-30.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://agrimarketjournal.co.kr/images/agri-30.jpg</image:loc>
+      <image:title>농산물 소비자가격의 47.8%는 유통비…조미채소는 64.4%</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://agrimarketjournal.co.kr/articles/agri-29.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
